@@ -193,23 +193,6 @@ const games = [
         }
     },
     {
-        name: "House Of Fear",
-        difficulty: "easy",
-        platform: "arvi",
-        duration: "short",
-        minPlayers: 2,
-        maxPlayers: 4,
-        description: "Kan jij erachter komen wat er echt in dit verlaten huis gebeurt?",
-        image: "../fotos/new fotos/houseOfFear.jpeg",
-        modalId: "housefear-modal",
-        trailerId: "housefear-trailer",
-        characteristics: {
-            avontuur: 60,  // Horror house exploration
-            actie: 70,     // Jump scares, not action
-            puzzelen: 40   // Hidden object finding
-        }
-    },
-    {
         name: "Sanctum",
         difficulty: "hard",
         platform: "arvi",
@@ -519,7 +502,6 @@ function getGameDescription(gameName, lang) {
         "Beyond Medusa's Gate": "medusa-generator",
         "The Prison": "prison-generator",
         "Cyberpunk": "cyberpunk-generator",
-        "House Of Fear": "houseoffear-generator",
         "Sanctum": "sanctum-generator",
         "Jungle Quest": "jungle-generator",
         "Survival": "survival-generator",
@@ -572,7 +554,6 @@ function getTranslation(key, lang) {
             'cyberpunk-generator': 'Plan een overval om belangrijke data te stelen in de toekomst',
             'medusa-generator': 'Ontsnap uit de grot waar het legendarische schip van de argonauts ligt',
             'prison-generator': 'Ontsnap de gevangenis en pak de echte dader',
-            'houseoffear-generator': 'Kan jij erachter komen wat er echt in dit verlaten huis gebeurt?',
             'sanctum-generator': 'Vindt het mysterie uit en red je vriend in de wereld van H.P. Lovecraft',
             'survival-generator': 'Overleef op het onbewoonde eiland',
             'alice-generator': 'Los puzzels op en stop de harten koningin',
@@ -618,11 +599,6 @@ function getTranslation(key, lang) {
             'cyberpunk-time': '60 minuten',
             'cyberpunk-players': '2-6 spelers',
             'cyberpunk-age': '10+ jaar',
-
-            'houseoffear-story': 'Een verlaten huis in het bos. Je loopt naar binnen en voordat je het weet zit je vast. Kunnen jullie erachter komen wat er echt in dit huis gebeurt en ontsnappen?',
-            'houseoffear-time': '45-60 minuten',
-            'houseoffear-players': '2-4 spelers',
-            'houseoffear-age': '16+ jaar',
 
             'sanctum-story': 'Je vriend is verdwenen in een verlaten huis. Treedt toe in de wereld van H.P. Lovecraft en vind het mysterie om je vriend te redden.',
             'sanctum-time': '60 minuten',
@@ -699,7 +675,6 @@ function getTranslation(key, lang) {
             'cyberpunk-generator': 'Plan a heist to steal important data in the future',
             'medusa-generator': 'Escape from the cave where the legendary ship of the argonauts lies',
             'prison-generator': 'Escape the prison and catch the real culprit',
-            'houseoffear-generator': 'Can you figure out what really happens in this abandoned house?',
             'sanctum-generator': 'Solve the mystery and save your friend in the world of H.P. Lovecraft',
             'survival-generator': 'Survive on the uninhabited island',
             'alice-generator': 'Solve puzzles and stop the queen of hearts',
@@ -745,11 +720,6 @@ function getTranslation(key, lang) {
             'cyberpunk-time': '60 minutes',
             'cyberpunk-players': '2-6 players',
             'cyberpunk-age': '10+ years',
-
-            'houseoffear-story': 'An abandoned house in the woods. You walk inside and before you know it you\'re trapped. Can you figure out what really happens in this house and escape?',
-            'houseoffear-time': '45-60 minutes',
-            'houseoffear-players': '2-4 players',
-            'houseoffear-age': '16+ years',
 
             'sanctum-story': 'Your friend has disappeared in an abandoned house. Enter the world of H.P. Lovecraft and find the mystery to save your friend.',
             'sanctum-time': '60 minutes',
@@ -837,7 +807,6 @@ function updateModalLanguage(modalId) {
 
     // Handle special modal IDs from generator page
     if (gameKey === 'mission') gameKey = 'sigma';
-    if (gameKey === 'housefear') gameKey = 'houseoffear';
 
     // Update modal section headers
     const sections = modal.querySelectorAll('.modal-section');

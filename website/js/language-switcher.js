@@ -46,7 +46,6 @@ document.addEventListener('DOMContentLoaded', function () {
             'cyberpunk-details': 'GAME INFO:<br>2-6 spelers | 60 minuten<br>Overval escape room.<br>Plan een overval om belangrijke data te stelen in de toekomst.',
             'medusa-details': 'GAME INFO:<br>2 of 4 spelers | 60 minuten<br>griekse mythologie escape room<br>Ontsnap uit de grot waar het legendarische schip van de argonauts ligt.',
             'prison-details': 'GAME INFO:<br>2-6 spelers | 60 minuten<br>Ontsnap uit de gevangenis escape room.<br>Ontsnap de gevangenis en pak de echte dader.',
-            'houseoffear-details': 'GAME INFO:<br>2-4 spelers | 60 minuten<br>Behekst huis escape room.<br>Kan jij erachter komen wat er echt in dit verlaten huis gebeurt?',
             'sanctum-details': 'GAME INFO:<br>2-6 spelers | 60 minuten<br>Red je vriend in het verlaten huis escape room.<br>Vindt het mysterie uit en red je vriend in de wereld van H.P. Lovecraft.',
             'survival-details': 'GAME INFO:<br>2-6 spelers | 60 minuten<br>Overleef op eiland escape room.<br>Overleef op het onbewoonde eiland.',
             'alice-details': 'GAME INFO:<br>2-6 spelers | 60 minuten<br>Stop de harten koningin de wonderlijke wereld van Alice in Wonderland.<br>Los puzzels op en stop de harten koningin.',
@@ -65,7 +64,6 @@ document.addEventListener('DOMContentLoaded', function () {
             'cyberpunk-generator': 'GAME INFO:<br>2-6 spelers | 60 minuten<br>Plan een overval om belangrijke data te stelen in de toekomst',
             'medusa-generator': 'GAME INFO:<br>2 of 4 spelers | 60 minuten<br>Ontsnap uit de grot waar het legendarische schip van de argonauts ligt',
             'prison-generator': 'GAME INFO:<br>2-6 spelers | 60 minuten<br>Ontsnap de gevangenis en pak de echte dader',
-            'houseoffear-generator': 'GAME INFO:<br>2-4 spelers | 60 minuten<br>Kan jij erachter komen wat er echt in dit verlaten huis gebeurt?',
             'sanctum-generator': 'GAME INFO:<br>2-6 spelers | 60 minuten<br>Vindt het mysterie uit en red je vriend in de wereld van H.P. Lovecraft',
             'survival-generator': 'GAME INFO:<br>2-6 spelers | 60 minuten<br>Overleef op het onbewoonde eiland',
             'alice-generator': 'GAME INFO:<br>2-6 spelers | 60 minuten<br>Los puzzels op en stop de harten koningin',
@@ -76,15 +74,12 @@ document.addEventListener('DOMContentLoaded', function () {
             'notredame-generator': 'GAME INFO:<br>2 of 4 spelers | 60 minuten<br>Ontsnap de vlammen en redt de juwelen',
 
             // Multiplayer game details - updated with actual game descriptions
-            'arizona-sunshine-details': 'Co-op zombie shooter in VR<br>Overleef de zombie apocalypse samen<br>Realistische wapens en tactiek<br>Teamwork essentieel voor overleving',
             'archer-details': 'Co-op boogschutter in VR<br>Overleef golven van monsters samen<br>Realistische boogmechanica en tactiek',
             'arviarena-details': 'Co-op shooter in VR<br>Strijd tegen andere teams in een arena<br>Speel tegen andere spelers of AI',
             'chefs-details': 'Co-op kookspel in VR<br>Werk samen of alleen om de beste gerechten te maken<br>Maak samen burgers, buritos en meer',
             'elven-assassin-details': 'Co-op boogschutter in VR<br>Overleef golven van monsters samen<br>Realistische boogmechanica en tactiek<br>Meeredere omgevingen om uit te kiezen',
-            'headgun-details': 'PVP en co-op shooter in VR<br>Strijd tegen andere spelers of werk samen tegen AI<br>vier unieke speelomgevingen',
             'loco-dojo-details': 'Co-op party game in VR<br>Speel tegen anderen spelers in mini games<br>Unieke en grappige uitdagingen<br>Meer als 15 mini-games',
             'plush-rush-details': 'Co-op party game in VR<br>Werk samen tegen het speelgoed<br>Vershillende wapens<br>bescherm de snoepjes van het speelgoed',
-            'revolvr-details': 'PVP shooter in VR<br>Strijd tegen je vrienden in het wilde westen<br>Kom erachter wie de beste schutter is<br>schiet en duik weg',
             'rhythmatic-details': 'Co-op muziekspel in VR<br>Speel samen of alleen<br>breek blokken op de beat van de muziek<br>kies uit verschillende liedjes',
             'rotten-apple-details': 'Co-op zombie shooter in VR<br>Overleef de golven van zombies samen<br>dood alle zombies en krijg veel geld<br>koop nieuwe wapens en upgrades',
             'smash-point-details': 'Co-op shooter game in VR<br>Speel tegen andere speleres<br>kies uit 14 verschillende karakters<br>speel meerdere rondes om te winnen',
@@ -130,11 +125,6 @@ document.addEventListener('DOMContentLoaded', function () {
             'cyberpunk-time': '60 minuten',
             'cyberpunk-players': '2-6 spelers',
             'cyberpunk-age': '10+ jaar',
-
-            'houseoffear-story': 'Een verlaten huis in het bos. Je loopt naar binnen en voordat je het weet zit je vast. Kunnen jullie erachter komen wat er echt in dit huis gebeurt en ontsnappen?',
-            'houseoffear-time': '45-60 minuten',
-            'houseoffear-players': '2-4 spelers',
-            'houseoffear-age': '16+ jaar',
 
             'sanctum-story': 'Je vriend is verdwenen in een verlaten huis. Treedt toe in de wereld van H.P. Lovecraft en vind het mysterie om je vriend te redden.',
             'sanctum-time': '60 minuten',
@@ -186,15 +176,12 @@ document.addEventListener('DOMContentLoaded', function () {
             'info-btn': 'Info',
 
             // Modal titles
-            'arizona-sunshine-modal': 'Arizona Sunshine - Trailer',
             'archer-modal': 'Archer - Trailer',
             'arviarena-modal': 'ArviArena - Trailer',
             'chefs-modal': 'Chefs - Trailer',
             'elven-assassin-modal': 'Elven Assassin - Trailer',
-            'headgun-modal': 'HeadGun - Trailer',
             'loco-dojo-modal': 'Loco Dojo - Trailer',
             'plush-rush-modal': 'Plush Rush - Trailer',
-            'revolvr-modal': 'RevolVR - Trailer',
             'rhythmatic-modal': 'Rhythmatic - Trailer',
             'rotten-apple-modal': 'Rotten Apple - Trailer',
             'smash-point-modal': 'Smash Point - Trailer',
@@ -256,7 +243,6 @@ document.addEventListener('DOMContentLoaded', function () {
             'cyberpunk-details': 'GAME INFO:<br>2-6 players | 60 minutes<br>Heist escape room.<br>Plan a heist to steal important data in the future. <br> <br><br>',
             'medusa-details': 'GAME INFO:<br>2 or 4 players | 60 minutes<br>Greek mythology escape room<br>Escape from the cave where the legendary ship of the argonauts lies.',
             'prison-details': 'GAME INFO:<br>2-6 players | 60 minutes<br>Escape from prison escape room.<br>Escape the prison and catch the real culprit.',
-            'houseoffear-details': 'GAME INFO:<br>2-4 players | 60 minutes<br>Haunted house escape room.<br>Can you figure out what really happens in this abandoned house? <br> <br>',
             'sanctum-details': 'GAME INFO:<br>2-6 players | 60 minutes<br>Save your friend in the abandoned house escape room.<br>Solve the mystery and save your friend in the world of H.P. Lovecraft.',
             'survival-details': 'GAME INFO:<br>2-6 players | 60 minutes<br>Survive on island escape room.<br>Survive on the uninhabited island.',
             'alice-details': 'GAME INFO:<br>2-6 players | 60 minutes<br>Stop the queen of hearts in the wonderful world of Alice in Wonderland.<br>Solve puzzles and stop the queen of hearts.',
@@ -275,7 +261,6 @@ document.addEventListener('DOMContentLoaded', function () {
             'cyberpunk-generator': 'GAME INFO:<br>2-6 players | 60 minutes<br>Plan a heist to steal important data in the future',
             'medusa-generator': 'GAME INFO:<br>2 or 4 players | 60 minutes<br>Escape from the cave where the legendary ship of the argonauts lies',
             'prison-generator': 'GAME INFO:<br>2-6 players | 60 minutes<br>Escape the prison and catch the real culprit',
-            'houseoffear-generator': 'GAME INFO:<br>2-4 players | 60 minutes<br>Can you figure out what really happens in this abandoned house?',
             'sanctum-generator': 'GAME INFO:<br>2-6 players | 60 minutes<br>Solve the mystery and save your friend in the world of H.P. Lovecraft',
             'survival-generator': 'GAME INFO:<br>2-6 players | 60 minutes<br>Survive on the uninhabited island',
             'alice-generator': 'GAME INFO:<br>2-6 players | 60 minutes<br>Solve puzzles and stop the queen of hearts',
@@ -286,15 +271,14 @@ document.addEventListener('DOMContentLoaded', function () {
             'notredame-generator': 'GAME INFO:<br>2 or 4 players | 60 minutes<br>Escape the flames and save the jewels',
 
             // Multiplayer game details - updated with actual game descriptions
-            'arizona-sunshine-details': 'Co-op zombie shooter in VR<br>Survive the zombie apocalypse together<br>Realistic weapons and tactics<br>Teamwork essential for survival',
+
             'archer-details': 'Co-op archery game in VR<br>Survive waves of monsters together<br>Realistic bow mechanics and tactics',
             'arviarena-details': 'Co-op shooter in VR<br>Fight against other teams in an arena<br>Play against other players or AI',
             'chefs-details': 'Co-op cooking game in VR<br>Work together or alone to make the best dishes<br>Make burgers, burritos and more together',
             'elven-assassin-details': 'Co-op archery game in VR<br>Survive waves of monsters together<br>Realistic bow mechanics and tactics<br>Multiple environments to choose from',
-            'headgun-details': 'PVP and co-op shooter in VR<br>Fight against other players or work together against AI<br>four unique game environments',
+
             'loco-dojo-details': 'Co-op party game in VR<br>Play against other players in mini games<br>Unique and funny challenges<br>More than 15 mini-games',
             'plush-rush-details': 'Co-op party game in VR<br>Work together against the toys<br>Different weapons<br>protect the candy from the toys',
-            'revolvr-details': 'PVP shooter in VR<br>Fight against your friends in the wild west<br>Find out who is the best shooter<br>shoot and duck for cover',
             'rhythmatic-details': 'Co-op music game in VR<br>Play together or alone<br>break blocks to the beat of the music<br>choose from different songs',
             'rotten-apple-details': 'Co-op zombie shooter in VR<br>Survive the waves of zombies together<br>kill all zombies and get lots of money<br>buy new weapons and upgrades',
             'smash-point-details': 'Co-op shooter game in VR<br>Play against other players<br>choose from 14 different characters<br>play multiple rounds to win',
@@ -340,11 +324,6 @@ document.addEventListener('DOMContentLoaded', function () {
             'cyberpunk-time': '60 minutes',
             'cyberpunk-players': '2-6 players',
             'cyberpunk-age': '10+ years',
-
-            'houseoffear-story': 'An abandoned house in the woods. You walk inside and before you know it you\'re trapped. Can you figure out what really happens in this house and escape?',
-            'houseoffear-time': '45-60 minutes',
-            'houseoffear-players': '2-4 players',
-            'houseoffear-age': '16+ years',
 
             'sanctum-story': 'Your friend has disappeared in an abandoned house. Enter the world of H.P. Lovecraft and find the mystery to save your friend.',
             'sanctum-time': '60 minutes',
@@ -396,15 +375,12 @@ document.addEventListener('DOMContentLoaded', function () {
             'info-btn': 'Info',
 
             // Modal titles
-            'arizona-sunshine-modal': 'Arizona Sunshine - Trailer',
             'archer-modal': 'Archer - Trailer',
             'arviarena-modal': 'ArviArena - Trailer',
             'chefs-modal': 'Chefs - Trailer',
             'elven-assassin-modal': 'Elven Assassin - Trailer',
-            'headgun-modal': 'HeadGun - Trailer',
             'loco-dojo-modal': 'Loco Dojo - Trailer',
             'plush-rush-modal': 'Plush Rush - Trailer',
-            'revolvr-modal': 'RevolVR - Trailer',
             'rhythmatic-modal': 'Rhythmatic - Trailer',
             'rotten-apple-modal': 'Rotten Apple - Trailer',
             'smash-point-modal': 'Smash Point - Trailer',
@@ -538,9 +514,9 @@ document.addEventListener('DOMContentLoaded', function () {
         // Update game details (multiplayer page)
         document.querySelectorAll('.game-details').forEach((details, index) => {
             const gameKeys = [
-                'arizona-sunshine-details', 'archer-details', 'arviarena-details', 'chefs-details',
-                'elven-assassin-details', 'headgun-details', 'loco-dojo-details', 'plush-rush-details',
-                'revolvr-details', 'rhythmatic-details', 'rotten-apple-details', 'smash-point-details'
+                'archer-details', 'arviarena-details', 'chefs-details',
+                'elven-assassin-details', 'loco-dojo-details', 'plush-rush-details',
+                'rhythmatic-details', 'rotten-apple-details', 'smash-point-details'
             ];
 
             if (gameKeys[index] && translations[lang][gameKeys[index]]) {
@@ -577,8 +553,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 details.innerHTML = translations[lang]['medusa' + suffix];
             } else if (gameTitle.includes('prison')) {
                 details.innerHTML = translations[lang]['prison' + suffix];
-            } else if (gameTitle.includes('house of fear') && !gameTitle.includes('cursed') && !gameTitle.includes('call')) {
-                details.innerHTML = translations[lang]['houseoffear' + suffix];
             } else if (gameTitle.includes('sanctum')) {
                 details.innerHTML = translations[lang]['sanctum' + suffix];
             } else if (gameTitle.includes('survival')) {
@@ -618,7 +592,6 @@ document.addEventListener('DOMContentLoaded', function () {
             let gameKey = modalId.replace('-modal', '');
 
             // Handle special modal IDs from escape page
-            if (gameKey === 'houseOfFear') gameKey = 'houseoffear';
             if (gameKey === 'HOFcursedSouls') gameKey = 'cursedsouls';
             if (gameKey === 'HOFcallOfBlood') gameKey = 'callofblood';
             if (gameKey === 'escape') gameKey = 'pyramid';
@@ -626,7 +599,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Handle generator page modal IDs
             if (gameKey === 'mission') gameKey = 'sigma';
-            if (gameKey === 'housefear') gameKey = 'houseoffear';
 
             // Find all modal sections and update their content
             const sections = modal.querySelectorAll('.modal-section');
