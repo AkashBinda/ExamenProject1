@@ -1,93 +1,68 @@
-document.addEventListener('DOMContentLoaded', function () {
-    // Option button functionality with filtering
+document.addEventListener('DOMContentLoaded', async () => {
+    const container = document.querySelector('.multiplayer-game-grid');
     const optionButtons = document.querySelectorAll('.option-btn');
-    const gameCards = document.querySelectorAll('.multiplayer-game-card');
 
-    optionButtons.forEach(button => {
-        button.addEventListener('click', function () {
-            // Toggle selected class
-            this.classList.toggle('selected');
+    let games = [];
 
-            // Get the category from the button's class
-            const category = this.classList[1]; // Get the second class name (shooter, koken, etc.)
+    try {
+        const res = await fetch('../api/get_multiplayer_games.php');
+        games = await res.json();
+        renderGames(games);
+    } catch (err) {
+        console.error('Failed to load multiplayer games:', err);
+    }
 
-            // Filter games based on selected categories
-            filterGames();
+    function renderGames(list) {
+        container.innerHTML = '';
+
+        list.forEach(game => {
+            const card = document.createElement('div');
+            card.className = 'multiplayer-game-card';
+            card.dataset.category = game.category;
+
+            card.innerHTML = `
+                <img src="${game.image}">
+                <div class="game-info">
+                    <div class="game-title">${game.title}</div>
+                    <a class="btn" onclick="openTrailerModal('${game.game_id}-trailer')">
+                        Bekijk trailer
+                    </a>
+                </div>
+            `;
+            container.appendChild(card);
+
+            createTrailerModal(game);
         });
-    });
+    }
 
-    function filterGames() {
-        // Get all selected categories
-        const selectedCategories = Array.from(document.querySelectorAll('.option-btn.selected'))
-            .map(btn => btn.classList[1]);
+    function createTrailerModal(game) {
+        const modal = document.createElement('div');
+        modal.id = `${game.game_id}-trailer`;
+        modal.className = 'trailer-modal';
+        modal.innerHTML = `
+            <div class="trailer-modal-content">
+                <video controls>
+                    <source src="${game.trailer}" type="video/mp4">
+                </video>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
 
-        gameCards.forEach(card => {
-            const cardCategory = card.getAttribute('data-category');
+    optionButtons.forEach(btn =>
+        btn.addEventListener('click', () => {
+            btn.classList.toggle('selected');
+            applyFilter();
+        })
+    );
 
-            // If no categories are selected, show all games
-            // If categories are selected, only show games that DON'T match selected categories
-            if (selectedCategories.length === 0 || !selectedCategories.includes(cardCategory)) {
-                card.style.display = 'block';
-            } else {
-                card.style.display = 'none';
-            }
+    function applyFilter() {
+        const selected = [...document.querySelectorAll('.option-btn.selected')]
+            .map(b => b.classList[1]);
+
+        document.querySelectorAll('.multiplayer-game-card').forEach(card => {
+            const show = !selected.length || !selected.includes(card.dataset.category);
+            card.style.display = show ? 'block' : 'none';
         });
-    }
-});
-
-// Trailer modal functionality
-function openTrailerModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.classList.add('active');
-        document.body.style.overflowY = 'hidden';
-        document.body.style.overflowX = 'hidden';
-
-        // Start video if it exists
-        const video = modal.querySelector('video');
-        if (video) {
-            video.currentTime = 0;
-            video.play().catch(function (error) {
-                console.log('Video autoplay failed:', error);
-            });
-        }
-    } else {
-        console.warn(`Trailer modal with ID '${modalId}' not found`);
-    }
-}
-
-function closeTrailerModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.classList.remove('active');
-        document.body.style.overflowY = 'auto';
-        document.body.style.overflowX = 'hidden';
-
-        // Stop video if it exists
-        const video = modal.querySelector('video');
-        if (video) {
-            video.pause();
-            video.currentTime = 0;
-        }
-    } else {
-        console.warn(`Trailer modal with ID '${modalId}' not found`);
-    }
-}
-
-// Close modal when clicking outside of it
-document.addEventListener('click', function (event) {
-    if (event.target.classList.contains('trailer-modal') && event.target.classList.contains('active')) {
-        const modalId = event.target.id;
-        closeTrailerModal(modalId);
-    }
-});
-
-// Close modal with escape key
-document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-        const activeTrailerModal = document.querySelector('.trailer-modal.active');
-        if (activeTrailerModal) {
-            closeTrailerModal(activeTrailerModal.id);
-        }
     }
 });

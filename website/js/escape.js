@@ -1,228 +1,121 @@
-document.addEventListener('DOMContentLoaded', function () {
-    // Language functionality (from index.js)
-    const langButtons = document.querySelectorAll('.lang-btn');
-    const languageSelector = document.querySelector('.language-selector');
-
-    langButtons.forEach(button => {
-        button.addEventListener('click', function () {
-            // Remove active class from all buttons
-            langButtons.forEach(btn => btn.classList.remove('active'));
-
-            // Add active class to clicked button
-            this.classList.add('active');
-
-            // Handle toggle animation
-            if (this.dataset.lang === 'nl') {
-                languageSelector.classList.add('nl-active');
-            } else {
-                languageSelector.classList.remove('nl-active');
-            }
-
-            // Here you can add logic to change the language of the website
-            console.log('Language changed to:', this.dataset.lang);
-        });
-    });
-
-    // Button selection functionality
+document.addEventListener('DOMContentLoaded', async () => {
+    const container = document.querySelector('.game-grid');
     const platformButtons = document.querySelectorAll('.platform-btn');
-    const gameCards = document.querySelectorAll('.game-card');
-
-    // Handle platform button clicks
-    platformButtons.forEach(button => {
-        button.addEventListener('click', function () {
-            // Toggle selected class
-            this.classList.toggle('selected');
-
-            // Apply platform filtering
-            applyAllFilters();
-        });
-    });
-
-    // Function to apply both difficulty and platform filters
-    function applyAllFilters() {
-        const selectedDifficulty = document.querySelector('input[name="difficulty"]:checked')?.value;
-        const selectedPlatforms = Array.from(document.querySelectorAll('.platform-btn.selected'))
-            .map(btn => btn.textContent.trim().toLowerCase());
-
-        gameCards.forEach(card => {
-            const cardDifficulty = card.getAttribute('data-difficulty');
-            const cardPlatform = card.getAttribute('data-platform');
-
-            let shouldShow = true;
-
-            // Check difficulty filter
-            if (selectedDifficulty && cardDifficulty !== selectedDifficulty) {
-                shouldShow = false;
-            }
-
-            // Check platform filter (hide if platform is selected)
-            if (selectedPlatforms.length > 0 && selectedPlatforms.includes(cardPlatform)) {
-                shouldShow = false;
-            }
-
-            if (shouldShow) {
-                // Show the card with animation
-                card.classList.remove('hidden');
-            } else {
-                // Hide the card with animation
-                card.classList.add('hidden');
-            }
-        });
-    }
-
-    // Range slider styling
-    const rangeInputs = document.querySelectorAll('input[type="range"]');
-
-    function updateRangeProgress(input) {
-        const value = input.value;
-        const min = input.min || 0;
-        const max = input.max || 100;
-        const progress = ((value - min) / (max - min)) * 100;
-        input.style.setProperty('--range-progress', progress + '%');
-    }
-
-    // Initialize all range sliders
-    rangeInputs.forEach(input => {
-        updateRangeProgress(input);
-
-        // Update on input change (though these are disabled, this is for future use)
-        input.addEventListener('input', function () {
-            updateRangeProgress(this);
-        });
-    });
-
-    // Difficulty filtering functionality
     const difficultyButtons = document.querySelectorAll('input[name="difficulty"]');
 
-    // Handle difficulty filter changes
-    difficultyButtons.forEach(button => {
-        button.addEventListener('change', function () {
-            applyAllFilters();
+    let games = [];
+
+    // FETCH ESCAPE GAMES
+    try {
+        const res = await fetch('../api/get_escape_games.php');
+        games = await res.json();
+        renderGames(games);
+    } catch (err) {
+        console.error('Failed to load escape games:', err);
+    }
+
+    function renderGames(gamesList) {
+        container.innerHTML = '';
+
+        gamesList.forEach(game => {
+            const card = document.createElement('div');
+            card.className = 'game-card';
+            card.dataset.platform = game.platform;
+            card.dataset.difficulty = game.difficulty;
+
+            card.innerHTML = `
+                <img src="${game.image}" alt="${game.title}">
+                <div class="info-icon" onclick="openModal('${game.game_id}-modal')">
+                    <img src="../fotos/Info.svg">
+                </div>
+
+                <div class="game-info">
+                    <div class="game-title">${game.title}</div>
+
+                    <div class="sliders">
+                        ${createSlider('Avontuur', game.slider_avontuur)}
+                        ${createSlider('Actie', game.slider_actie)}
+                        ${createSlider('Puzzelen', game.slider_puzzelen)}
+                    </div>
+
+                    <div class="game-details">
+                        ${game.spelers} spelers | ${game.speeltijd} min<br>
+                        ${game.verhaal}
+                    </div>
+
+                    <a class="btn" onclick="openTrailerModal('${game.game_id}-trailer')">
+                        Bekijk de trailer
+                    </a>
+                </div>
+            `;
+            container.appendChild(card);
+
+            createInfoModal(game);
+            createTrailerModal(game);
         });
-    });
-
-    // Show all games by default when no difficulty is selected
-    function showAllGames() {
-        applyAllFilters();
     }
 
-    // Add functionality to show all games when clicking the same difficulty button again
-    difficultyButtons.forEach(button => {
-        button.addEventListener('click', function () {
-            // If clicking the same button that's already checked, uncheck it and show all
-            if (this.dataset.wasChecked === 'true') {
-                this.checked = false;
-                this.dataset.wasChecked = 'false';
-                applyAllFilters();
-            } else {
-                // Update all buttons' data attributes
-                difficultyButtons.forEach(btn => {
-                    btn.dataset.wasChecked = btn === this ? 'true' : 'false';
-                });
-            }
+    function createSlider(label, value) {
+        return `
+            <div class="slider-item">
+                <span class="slider-label">${label}</span>
+                <input type="range" min="0" max="10" value="${value}" disabled>
+            </div>
+        `;
+    }
+
+    function createInfoModal(game) {
+        const modal = document.createElement('div');
+        modal.id = `${game.game_id}-modal`;
+        modal.className = 'info-modal';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <button class="close-btn" onclick="closeModal('${modal.id}')">&times;</button>
+                <h2>${game.title}</h2>
+                <p><strong>Verhaal:</strong> ${game.verhaal}</p>
+                <p><strong>Spelers:</strong> ${game.spelers}</p>
+                <p><strong>Speeltijd:</strong> ${game.speeltijd} min</p>
+                <p><strong>Leeftijd:</strong> ${game.leeftijd}</p>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+
+    function createTrailerModal(game) {
+        const modal = document.createElement('div');
+        modal.id = `${game.game_id}-trailer`;
+        modal.className = 'trailer-modal';
+        modal.innerHTML = `
+            <div class="trailer-modal-content">
+                <video controls>
+                    <source src="${game.trailer}" type="video/mp4">
+                </video>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+
+    function applyFilters() {
+        const difficulty = document.querySelector('input[name="difficulty"]:checked')?.value;
+        const platforms = [...document.querySelectorAll('.platform-btn.selected')]
+            .map(b => b.textContent.toLowerCase());
+
+        document.querySelectorAll('.game-card').forEach(card => {
+            const show =
+                (!difficulty || card.dataset.difficulty === difficulty) &&
+                (!platforms.length || !platforms.includes(card.dataset.platform));
+            card.classList.toggle('hidden', !show);
         });
-    });
-
-    // Check if any difficulty is selected on page load, if not show all
-    const checkedDifficulty = document.querySelector('input[name="difficulty"]:checked');
-    if (!checkedDifficulty) {
-        showAllGames();
     }
-});
 
-// Modal functionality
-function openModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.classList.add('active');
-        document.body.style.overflowY = 'hidden'; // Prevent background scrolling
-        document.body.style.overflowX = 'hidden'; // Keep horizontal scroll hidden
-    } else {
-        console.warn(`Modal with ID '${modalId}' not found`);
-    }
-}
+    platformButtons.forEach(btn =>
+        btn.addEventListener('click', () => {
+            btn.classList.toggle('selected');
+            applyFilters();
+        })
+    );
 
-function closeModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.classList.remove('active');
-        document.body.style.overflowY = 'auto'; // Re-enable vertical scrolling
-        document.body.style.overflowX = 'hidden'; // Keep horizontal scroll hidden
-    } else {
-        console.warn(`Modal with ID '${modalId}' not found`);
-    }
-}
-
-// Close modal when clicking outside of it
-document.addEventListener('click', function (event) {
-    if (event.target.classList.contains('info-modal')) {
-        const modal = event.target;
-        modal.classList.remove('active');
-        document.body.style.overflowY = 'auto';
-        document.body.style.overflowX = 'hidden';
-    }
-});
-
-// Close modal with escape key
-document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-        const activeModal = document.querySelector('.info-modal.active');
-        if (activeModal) {
-            activeModal.classList.remove('active');
-            document.body.style.overflowY = 'auto';
-            document.body.style.overflowX = 'hidden';
-        }
-
-        // Also close trailer modals
-        const activeTrailerModal = document.querySelector('.trailer-modal.active');
-        if (activeTrailerModal) {
-            closeTrailerModal(activeTrailerModal.id);
-        }
-    }
-});
-
-// Trailer modal functionality
-function openTrailerModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.classList.add('active');
-        document.body.style.overflowY = 'hidden'; // Prevent background scrolling
-        document.body.style.overflowX = 'hidden'; // Keep horizontal scroll hidden
-
-        // Start playing the video
-        const video = modal.querySelector('video');
-        if (video) {
-            video.play().catch(function (error) {
-                console.log('Video autoplay failed:', error);
-            });
-        }
-    } else {
-        console.warn(`Trailer modal with ID '${modalId}' not found`);
-    }
-}
-
-function closeTrailerModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.classList.remove('active');
-        document.body.style.overflowY = 'auto'; // Re-enable vertical scrolling
-        document.body.style.overflowX = 'hidden'; // Keep horizontal scroll hidden
-
-        // Stop the video
-        const video = modal.querySelector('video');
-        if (video) {
-            video.pause();
-            video.currentTime = 0; // Reset to beginning
-        }
-    } else {
-        console.warn(`Trailer modal with ID '${modalId}' not found`);
-    }
-}
-
-// Close trailer modal when clicking outside of it
-document.addEventListener('click', function (event) {
-    if (event.target.classList.contains('trailer-modal')) {
-        const modal = event.target;
-        closeTrailerModal(modal.id);
-    }
+    difficultyButtons.forEach(btn =>
+        btn.addEventListener('change', applyFilters)
+    );
 });
